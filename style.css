@@ -1,0 +1,524 @@
+:root {
+  --bg-gradient: linear-gradient(180deg, #f0f6fc 0%, #ffffff 40%, #f8fafc 100%);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(226, 232, 240, 0.85);
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #64748b;
+  --ice-blue: #0284c7;
+  --ice-light: #e0f2fe;
+  --accent-gold: #d97706;
+  --accent-red: #e11d48;
+  --line: rgba(203, 213, 225, 0.7);
+  --shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #e2e8f0;
+  color: var(--ink);
+  font-family: "Gowun Batang", serif;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.card {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  box-shadow: 0 0 50px rgba(100, 116, 139, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 상단 표지 (Cover) */
+.cover {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px 36px;
+  background: radial-gradient(circle at 50% 20%, rgba(224, 242, 254, 0.8), transparent 70%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.eyebrow {
+  font-family: "Mountains of Christmas", cursive;
+  color: var(--ice-blue);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-en {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+
+.title-ko {
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.when-badge {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+  background: rgba(224, 242, 254, 0.6);
+  border: 1px solid rgba(186, 230, 253, 0.8);
+  border-radius: 999px;
+  padding: 8px 20px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.duck-scene {
+  width: 100%;
+  max-width: 320px;
+  margin: 28px auto 10px;
+  position: relative;
+}
+
+.duck-img {
+  width: 250px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  border-radius: 28px;
+  box-shadow: 0 16px 36px -8px rgba(14, 165, 233, 0.2), 0 6px 16px -4px rgba(0, 0, 0, 0.06);
+  animation: float 4s ease-in-out infinite;
+  background: #ffffff;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.scroll-indicator {
+  margin-top: 24px;
+  color: var(--ice-blue);
+  font-size: 18px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6px); }
+  60% { transform: translateY(3px); }
+}
+
+/* 섹션 공통 */
+.sec {
+  padding: 64px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.sec-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ice-blue), transparent);
+  margin: 0 auto 36px;
+}
+
+.label {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.35em;
+  color: var(--ice-blue);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.greeting-text {
+  white-space: pre-line;
+  color: var(--ink-secondary);
+  font-size: 16px;
+  line-height: 2;
+  margin: 24px 0 28px;
+}
+
+.duck-sub-img {
+  width: 200px;
+  height: auto;
+  margin: 16px auto;
+  display: block;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  background: #ffffff;
+}
+
+/* 달력 및 카운트다운 */
+.cal-box {
+  margin: 24px auto;
+  max-width: 340px;
+  padding: 24px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.cal-header {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ice-blue);
+  margin-bottom: 14px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  font-size: 14px;
+}
+
+.cal-grid span {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--ink-secondary);
+}
+
+.cal-grid .dow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cal-grid .sun {
+  color: var(--accent-red);
+}
+
+.cal-grid .on {
+  background: var(--ice-blue);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+
+.dday-badge {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.dday-badge b {
+  color: var(--accent-red);
+  font-size: 20px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+
+.countdown-unit {
+  min-width: 64px;
+  padding: 12px 6px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.countdown-unit b {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  color: var(--ice-blue);
+  line-height: 1.1;
+}
+
+.countdown-unit small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* 타임테이블 */
+.tt-list {
+  list-style: none;
+  max-width: 380px;
+  margin: 28px auto 0;
+  text-align: left;
+  position: relative;
+}
+
+.tt-list::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 95px;
+  width: 2px;
+  background: #e2e8f0;
+}
+
+.tt-item {
+  display: flex;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.tt-time {
+  width: 85px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ice-blue);
+  text-align: right;
+  padding-right: 18px;
+  padding-top: 2px;
+  white-space: nowrap;
+}
+
+.tt-dot {
+  position: absolute;
+  left: 91px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid var(--ice-blue);
+  z-index: 2;
+}
+
+.tt-box {
+  flex: 1;
+  padding-left: 18px;
+}
+
+.tt-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tt-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* 준비물 및 회비 카드 */
+.info-card {
+  max-width: 380px;
+  margin: 16px auto;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.info-icon {
+  font-size: 22px;
+}
+
+.info-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.info-desc {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+/* 회비 & 계좌번호 */
+.account-box {
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.account-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+/* 지도 및 위치 */
+.map-wrap {
+  max-width: 380px;
+  margin: 20px auto 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 250px;
+  border: 0;
+  display: block;
+}
+
+.map-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0 12px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 10px 20px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.btn:hover, .btn:active {
+  background: var(--ice-light);
+  border-color: var(--ice-blue);
+  color: var(--ice-blue);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--ice-blue);
+  color: #ffffff;
+  border-color: var(--ice-blue);
+}
+
+.btn-primary:hover, .btn-primary:active {
+  background: #0369a1;
+  color: #ffffff;
+}
+
+/* 토스트 메시지 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  transform: translate(-50%, 20px);
+  background: rgba(15, 23, 42, 0.9);
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 스크롤 리빌 효과 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 푸터 */
+footer {
+  padding: 60px 24px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border-top: 1px solid #e2e8f0;
+}
+
+.foot-title {
+  font-family: "Mountains of Christmas", cursive;
+  font-size: 32px;
+  color: var(--ice-blue);
+  margin-bottom: 8px;
+}
+
+.foot-copy {
+  font-size: 13px;
+  color: var(--muted);
+}

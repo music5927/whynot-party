@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>whynot year-end party ❄️</title>
+  <meta name="description" content="2026 와이낫 송년회에 여러분을 초대합니다">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="whynot year-end party ❄️">
+  <meta property="og:description" content="2026 와이낫 송년회에 초대합니다">
+  <meta property="og:image" content="img/duck_cover.webp">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#f0f6fc">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="card">
+    <!-- 1. 표지 (Cover) -->
+    <section class="cover">
+      <p class="eyebrow reveal">Merry Christmas</p>
+      <h1 class="reveal">
+        <span class="title-en" id="mainTitle">whynot year-end party</span>
+        <span class="title-ko" id="mainSubtitle">2026 와이낫 송년회</span>
+      </h1>
+      <p class="when-badge reveal" id="coverDateBadge"></p>
+      
+      <div class="duck-scene reveal">
+        <img class="duck-img" src="img/duck_cover.webp" alt="겨울 오리 캐릭터">
+      </div>
+
+      <div class="scroll-indicator reveal">↓</div>
+    </section>
+
+    <!-- 2. 초대합니다 (Invitation) -->
+    <section class="sec">
+      <div class="sec-divider"></div>
+      <p class="label reveal">INVITATION</p>
+      <h2 class="reveal">초대합니다</h2>
+      
+      <div class="reveal">
+        <img class="duck-sub-img" src="img/duck_invite.webp" alt="초대장 들고 있는 오리">
+      </div>
+
+      <p class="greeting-text reveal" id="greetingText"></p>
+    </section>
+
+    <!-- 3. 일시 및 카운트다운 (Date & Countdown) -->
+    <section class="sec">
+      <div class="sec-divider"></div>
+      <p class="label reveal">DATE &amp; TIME</p>
+      <h2 class="reveal" id="dateDisplay">2026. 12. 10</h2>
+      <p class="reveal" id="timeDisplay" style="color: var(--muted); font-size: 15px; margin-top: -12px;"></p>
+
+      <div class="cal-box reveal" id="calBox">
+        <div class="cal-header" id="calHeader">2026. 12</div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+
+      <p class="dday-badge reveal" id="ddayBadge"></p>
+      <div class="countdown reveal" id="countdownBox"></div>
+    </section>
+
+    <!-- 4. 타임테이블 (Timetable) -->
+    <section class="sec">
+      <div class="sec-divider"></div>
+      <p class="label reveal">TIMETABLE</p>
+      <h2 class="reveal">파티 일정</h2>
+
+      <div class="reveal">
+        <img class="duck-sub-img" src="img/duck_gift.webp" alt="선물 상자 든 오리">
+      </div>
+
+      <ol class="tt-list reveal" id="ttList"></ol>
+    </section>
+
+    <!-- 5. 준비물 & 회비 안내 (Information) -->
+    <section class="sec">
+      <div class="sec-divider"></div>
+      <p class="label reveal">INFORMATION</p>
+      <h2 class="reveal">참고해 주세요</h2>
+
+      <div id="prepList"></div>
+
+      <!-- 계좌번호 및 복사 -->
+      <div class="info-card reveal">
+        <div class="info-header">
+          <span class="info-icon">💰</span>
+          <span class="info-title">회비 입금 계좌</span>
+        </div>
+        <p class="info-desc">참석 인원: <b id="attendeesText">16명</b> · 회비: <b id="feeText">50,000원</b></p>
+        <div class="account-box">
+          <p class="account-num" id="accountDisplay"></p>
+          <button class="btn btn-primary" id="copyAccountBtn" style="font-size: 13px; padding: 7px 16px;">계좌번호 복사</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 오시는 길 (Location) -->
+    <section class="sec">
+      <div class="sec-divider"></div>
+      <p class="label reveal">LOCATION</p>
+      <h2 class="reveal" id="venueName">곤잠펜션</h2>
+      <p class="reveal" id="addressText" style="color: var(--muted); font-size: 14px; margin-top: -12px;"></p>
+
+      <div class="reveal">
+        <img class="duck-sub-img" src="img/duck_pension.webp" alt="펜션 앞 오리">
+      </div>
+
+      <div class="map-wrap reveal">
+        <iframe id="mapFrame" title="약도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+
+      <div class="map-buttons reveal">
+        <a class="btn" id="linkNaver" target="_blank" rel="noopener">네이버지도</a>
+        <a class="btn" id="linkKakao" target="_blank" rel="noopener">카카오맵</a>
+        <a class="btn" id="linkGoogle" target="_blank" rel="noopener">구글지도</a>
+      </div>
+
+      <button class="btn reveal" id="copyAddressBtn" style="margin-top: 6px;">주소 복사하기</button>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="reveal">
+      <p class="foot-title">Happy Holidays</p>
+      <p class="foot-copy">© 2026 whynot year-end party. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
