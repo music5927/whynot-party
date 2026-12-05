@@ -1,6 +1,6 @@
 // ✏️ 와이낫 송년회 초대장 설정
 window.INVITE = {
-  title: "whynot year-end party",
+  title: "Whynot Year-End Party",
   subtitle: "2026 와이낫 송년회",
   date: "2026-12-10T15:00:00+09:00", // 2026년 12월 10일 목요일 15:00
   timeDesc: "오후 3시부터 (숙박 가능)",
@@ -46,7 +46,7 @@ window.INVITE = {
   timetable: [
     { time: "15:00", title: "곤잠펜션 집합", desc: "도착 및 짐 풀기, 반가운 인사" },
     { time: "15:30", title: "티 타임 & 롤링 페이퍼", desc: "따뜻한 차 한 잔과 서로에게 쓰는 롤링 페이퍼" },
-    { time: "16:30", title: "휴식 시간", desc: "자유 휴식 및 합류 멤버 맞이" },
+    { time: "16:30", title: "휴식 시간", desc: "자유 휴식" },
     { time: "17:00", title: "롤링 페이퍼 전달 & 생일 축하 🎂", desc: "롤링 페이퍼 전달 및 생일 축하 파티" },
     { time: "17:30", title: "송년회 선물 전달식 🎁", desc: "1만원 이하 미스터리 마니또 선물 교환!" },
     { time: "18:30", title: "맛있는 저녁 식사 & 파티 타임 🍖", desc: "바비큐 파티 및 밤샘 자유시간" }

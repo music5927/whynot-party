@@ -14,7 +14,7 @@
   const W = kstTime.getUTCDay();
 
   // 2. 기본 정보 바인딩
-  if ($("mainTitle")) $("mainTitle").textContent = C.title || "whynot year-end party";
+  if ($("mainTitle")) $("mainTitle").textContent = C.title || "Whynot Year-End Party";
   if ($("mainSubtitle")) $("mainSubtitle").textContent = C.subtitle || "2026 와이낫 송년회";
   if ($("coverDateBadge")) $("coverDateBadge").textContent = `${Y}. ${M + 1}. ${D} (${DOW[W]}) · ${C.timeDesc || ""}`;
 
